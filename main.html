@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Website</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+  scroll-behavior:smooth;
+}
+
+/* 🌌 BACKGROUND */
+body{
+  background: linear-gradient(-45deg, #08ce43, #1c0d87, #0fb07d, #5f1491);
+  background-size: 400% 400%;
+  animation: galaxyBG 8s ease infinite;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+@keyframes galaxyBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* header fx */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+}
+  nav ul{
+    display:flex;
+    gap: 20px;
+    list-style: none;
+  }
+.logo img{
+  height:50px;
+  width:auto;
+  object-fit:contain;
+
+}
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+  margin-left:auto;
+}
+
+nav ul{
+  display:flex;
+  gap:20px;
+  list-style:none;
+}
+
+nav ul li a{
+  color:#fff;
+  text-decoration:none;
+  font-size:20px;
+  transition:0.3s;
+}
+
+nav ul li a:hover{
+  color:#090909;
+  transform:scale(1.1);
+}
+
+/* SECTION */
+section{
+  padding:100px 20px;
+  text-align:center;
+}
+
+/* HOME */
+.home{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:50px;
+  flex-wrap:wrap;
+}
+
+.profile-img{
+  width:300px;
+  height:350px;
+  border-radius:20px;
+  object-fit:cover;
+  border:3px solid #090909;
+  transition:0.3s;
+}
+
+.profile-img:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #ff1f1f;
+}
+
+/* SERVICES */
+.services-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+}
+
+.service-box{
+  background:#111;
+  padding:25px;
+  width:250px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.service-box:hover{
+  transform:translateY(-10px) scale(1.05);
+  background:#02b36c;
+  box-shadow:0 0 20px #090909;
+}
+
+/* PORTFOLIO */
+.portfolio-container{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.portfolio-container img{
+  width:100%;
+  height:220px;
+  border-radius:10px;
+  cursor:pointer;
+  object-fit:cover;
+  transition:0.3s;
+}
+
+.portfolio-container img:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 20px #ff1f1f, 0 0 40px #ff1f1f;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#0a0a0a;
+  z-index:2000;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.close-btn{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:35px;
+  cursor:pointer;
+}
+
+/* 🔥 AUTO SLIDER */
+.slider{
+  width:100%;
+  overflow:hidden;
+}
+
+.slider-track{
+  display:flex;
+  gap:20px;
+  animation: slideMove 25s linear infinite alternate;
+}
+
+@keyframes slideMove{
+  0%{ transform:translateX(0); }
+  100%{ transform:translateX(-420%); }
+}
+
+.slider img{
+  flex:0 0 5%;
+  max-width:7000px;
+  height: 622px;
+  object-fit:cover;
+  border-radius:10px;
+  transition:0.4s;
+}
+
+.slider img:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 20px #ff1f1f, 0 0 40px #ff1f1f;
+}
+
+/* STOP PAG HOVER */
+.slider:hover .slider-track{
+  animation-play-state: paused;
+}
+
+/* CONTACT */
+.contact-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:30px;
+  max-width:900px;
+  margin:0 auto;
+}
+
+form{
+  flex:1;
+  min-width:300px;
+  max-width:400px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+input,textarea{
+  padding:10px;
+  border:none;
+  border-radius:5px;
+}
+
+button{
+  padding:10px;
+  background:#090909;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 10px #ff0202;
+}
+
+.contact-info{
+  flex:1;
+  min-width:300px;
+  text-align:left;
+}
+
+.contact-info a{
+  color:#fff;
+  text-decoration:none;
+}
+
+.contact-info a:hover{
+  color:#ff1f1f;
+}
+
+/* SOCIALS */
+.socials{
+  margin-top:20px;
+  display:flex;
+  gap:15px;
+}
+
+.socials img{
+  width:35px;
+  transition:0.3s;
+}
+
+.socials img:hover{
+  transform:scale(1.2);
+  filter:drop-shadow(0 0 10px #ff1f1f);
+}
+
+/* ABOUT */
+#about{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.about-buttons{
+  margin:20px 0;
+  display:flex;
+  gap:10px;
+}
+
+.about-buttons button{
+  padding:10px;
+  background:#111;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+
+.about-buttons .active{
+  background:#ff1f1f;
+}
+
+.tab-content{
+  display:none;
+}
+
+.tab-content.active{
+  display:block;
+}
+
+/* ANIMATION */
+.hidden{
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* 📱 RESPONSIVE NAV */
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* CENTER MENU SA DESKTOP */
+nav{
+  flex:1;
+  display:flex;
+  justify-content:flex-end;
+  flex:1;
+}
+
+/* MOBILE menu fix*/
+@media (max-width: 768px) {
+
+  .menu-toggle{
+    display:block;
+    position:relative;
+  }
+
+  .menu-wrapper{
+    position: relative;
+  }
+
+  nav ul{
+    position: absolute;
+    top: 40px;
+    right: 0;
+
+    width: 180px;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+
+    transform: scale(0);
+    transform-origin: top right;
+    transition: 0.25s ease;
+    opacity: 0;
+
+    display:flex; /* IMPORTANT */
+  }
+
+  nav ul.active{
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+  /* 📱 CONTACT CENTER SA MOBILE */
+@media(max-width:768px){
+
+  .contact-container{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  .contact-info{
+    text-align:center;
+  }
+
+  .socials{
+    justify-content:center;
+  }
+
+  /* LOGO CENTER SA MOBILE */
+  header{
+    flex-direction:row;
+  }
+
+  .logo{
+    margin: 100px auto;
+  }
+ 
+  }
+
+  .menu-toggle{
+    position:absolute;
+    right:20px;
+  }
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="doc1.jpg" alt="Felriant">
+  </div>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <nav>
+    <ul id="navMenu">
+      <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+      <li><a href="#about" onclick="toggleMenu()">About</a></li>
+      <li><a href="#services" onclick="toggleMenu()">Services</a></li>
+      <li><a href="#portfolio" onclick="toggleMenu()">Portfolio</a></li>
+      <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<section id="home" class="home hidden">
+  <div>
+    <h1>Welcome to My Portfolio</h1>
+    <br>
+    <p>I'M DOCTORA, EG </p>
+  </div>
+  <img src="doct2.jpg.jpg" class="profile-img">
+</section>
+
+<section id="about" class="hidden">
+  <h1>About Me</h1>
+
+  <div class="about-buttons">
+    <button class="active" onclick="showTab('INFORMATION',this)">INFORMATION</button>
+    <button onclick="showTab('SKILLS',this)">SKILLS</button>
+    <button onclick="showTab('EDUCATION',this)">EDUCATION</button>
+  </div>
+
+  <div id="INFORMATION" class="tab-content active">
+    <h3>• DOCTORA, EG </h3>
+    <br>
+    <h3>• 18 yrs old</h3>
+    <br>
+    <h3>• Male</h3>
+    <br>
+    <h3>• Single</h3>
+    <br>
+    <h3>• MAY 23, 2007</h3>
+    <br>
+    <h3>• Filipino</h3>
+    <br>
+    <h3>• Malabon City</h3>
+
+    </div>
+  <div id="SKILLS" class="tab-content">
+    <h1>• DRWAWING</h1>
+    <br>
+    <h3>
+    - Anime
+    - manga
+    - sketching 
+    - Art
+    </h3>
+    <br>
+    <h1>• UI DESING</h1>
+    <h3>
+    - Canva
+    - Sketch App
+    </h3>
+    <br>
+    <h1>• EDITING</h1>
+    <h3>
+    - Magazine
+    - Video Editing
+    </h3>
+  </div>
+  <div id="EDUCATION" class="tab-content">
+    <h1>• 2025 - Present</h1> 
+  <h3>"Bachelor of Science in Information Technology"</h3>
+    <h4>Global reciprocal collage M. H. Del Pilar Street cor. 9th ave., Barangay 106 Grace Park East, Caloocan City, Metro Manila, 1403, National Capital Region (NCR), Philippines</h4>
+    <br>
+    <h1>• 2023-2025</h1> 
+  <h3>"Senior High School"</h3>
+    <h4> College Of Saint Amatiel, 118 int. Gen. Luna St. San Agustin, Malabon City</h4>
+    <br>
+    <h1>• 2018-2023</h1> 
+  <h3>"Junior High School"</h3>
+    <h4> Catmon Integrated School, Hernandez St. Barangay Catmon, Malabon City</h4>
+    <br>
+    <h1>• 2018-2023</h1> 
+  <h3>"Elementary School"</h3>
+    <h4> Catmon Integrated School, Hernandez St. Barangay Catmon, Malabon City</h4>
+
+  </div>
+</section>
+
+<section id="services" class="hidden">
+  <h2>Services</h2>
+  <div class="services-container">
+    <div class="service-box">• Drawing - I create sketches to express my emotion and vent out some of the excess feelings that i have whatever feeling it is. </div>
+    <div class="service-box">• UI Design - I design user interfaces that are easy to use but in more creative way</div>
+    <div class="service-box">• Web Design - I build and design basic websites to gain more experience in web designing and all the web that i make are lively. </div>
+  </div>
+</section>
+
+<section id="portfolio" class="hidden">
+  <h2>Portfolio</h2>
+  <div class="portfolio-container">
+    <img src="doc4.jpg.jpg" onclick="openPortfolio()">
+    <h2> MY WORK COLLECTION -                             
+      I have developed skills in both creative and technical fields,
+      including canva editing, manga drawing, photo color grading,
+      sketching, I also have experience creating simple website like 
+      almost identical to netflix where you can search the movie you want to watch and a menu, which help improve my coding skills.
+    </h2>
+  </div>
+</section>
+
+<div id="portfolioModal" class="modal">
+  <span class="close-btn" onclick="closePortfolio()">&times;</span>
+
+  <div class="slider">
+    <div class="slider-track">
+      <img src="2.jpg">
+      <img src="1.jpg">
+      <img src="6.jpg">
+      <img src="5.jpg">
+      <img src="4.jpg">
+      <img src="3.jpg">
+      <img src="7.jpg">
+      <img src="8.jpg">
+      <img src="11.jpg">
+      <img src="12.jpg">
+      <img src="13.jpg">
+      <img src="9.jpg">
+      <img src="10.jpg">
+      <img src="14.jpg">
+      <img src="15.jpg">
+      <img src="16.jpg">
+    </div>
+  </div>
+</div>
+
+<section id="contact" class="hidden">
+  <h1>Contact Me</h1>
+  <div class="contact-container">
+    <form>
+      <input placeholder="Your Name">
+      <input placeholder="Your Email">
+      <textarea placeholder="Message"></textarea>
+      <button>Send</button>
+    </form>
+
+    <div class="contact-info">
+      <p>📧 <a href="mailto:doctoraegh@gmail.com">doctoraegh@gmail.com</a></p>
+      <p>📞 <a href="tel:09628273478">09628273478</a></p>
+
+      <div class="socials">
+        <a href="https://www.facebook.com/roberto.yazar.2024?mibextid=ZbWKwL" target="_blank">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+        </a>
+        <a href="https://www.instagram.com/ezikie11l/?igsh=azR4aTR5bHkyczF0&fbclid=IwY2xjawRGmdFleHRuA2FlbQIxMABicmlkETFjR1JhdTAwVkQzZjNld3Uyc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHqKuub9veWfmkDPUoIXXbutVufk1pGXcVHLwKShZeuMQZAE5HSt_KovcoyLg_aem_gNZ79nZ6oAFZoUFpnyb-eg" target="_blank">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+        </a>
+        <a href="https://x.com/K1327835554791K" target="_blank">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navMenu").classList.toggle("active");
+}
+function openPortfolio(){
+  document.getElementById("portfolioModal").style.display="flex";
+  document.body.style.overflow="hidden";
+}
+
+function closePortfolio(){
+  document.getElementById("portfolioModal").style.display="none";
+  document.body.style.overflow="auto";
+}
+
+function showTab(id,btn){
+  document.querySelectorAll(".tab-content").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".about-buttons button").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
